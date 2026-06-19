@@ -35,9 +35,10 @@ export function getWeatherInfo(code) {
 
 export function getMascotType(weatherCode, isDay) {
   const info = getWeatherInfo(weatherCode);
-  if (!isDay) return 'night';
+  if (!isDay && info.category !== 'storm') return 'night';
   if (info.category === 'storm') return 'storm';
   if (info.category === 'rainy') return 'rainy';
+  if (info.category === 'snowy') return 'snowy';
   if (info.category === 'clear') return 'sunny';
   return 'cloudy';
 }
